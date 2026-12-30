@@ -205,6 +205,17 @@ ticket-triage-api/
 - **Metrics are a test.** The quality bar lives in `tests/test_training.py`, not in a README claim.
 - **Settings are read per call.** That is what lets the tests point the app at a throwaway model.
 
+## Deploy on Render (free tier)
+
+`render.yaml` describes the Docker service, the health check and the confidence threshold:
+
+```bash
+# in the Render dashboard: New -> Blueprint -> pick this repository
+```
+
+The image trains the model at build time, so the service starts with a working classifier and no
+external storage.
+
 ## Limitations
 
 - 125 hand-written tickets is a demo dataset, not a production one. Real deployment needs a few

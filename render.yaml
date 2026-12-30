@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ticket-triage-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: TRIAGE_CONFIDENCE_THRESHOLD
+        value: "0.45"
