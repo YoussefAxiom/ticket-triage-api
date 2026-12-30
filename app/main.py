@@ -8,10 +8,12 @@ instead of guessing.
 from __future__ import annotations
 
 import logging
+import os
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
 from .model import Prediction, TriageModel
@@ -46,6 +48,16 @@ app = FastAPI(
     version="1.0.0",
     summary="Route customer support tickets to the right team, and escalate the uncertain ones.",
     lifespan=lifespan,
+)
+
+# The API is read-only classification with no user data, so a permissive default is
+# deliberate for the public demo; set TRIAGE_ALLOWED_ORIGINS to lock it to your own pages.
+_allowed_origins = [origin.strip() for origin in os.getenv("TRIAGE_ALLOWED_ORIGINS", "*").split(",") if origin.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allowed_origins,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 

@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+
+def _clean_text(value: str) -> str:
+    """Collapse whitespace and reject input that is only whitespace."""
+    cleaned = " ".join(value.split())
+    if len(cleaned) < 3:
+        raise ValueError("text must contain at least 3 visible characters")
+    return cleaned
 
 
 class ClassifyRequest(BaseModel):
@@ -15,6 +23,8 @@ class ClassifyRequest(BaseModel):
         le=1.0,
         description="Override the server-side confidence threshold for this request.",
     )
+
+    _normalise_text = field_validator("text")(_clean_text)
 
 
 class AlternativeOut(BaseModel):
@@ -32,6 +42,8 @@ class PredictionOut(BaseModel):
 class BatchItem(BaseModel):
     id: str | None = Field(default=None, max_length=100, description="Your own identifier for this ticket.")
     text: str = Field(min_length=3, max_length=2000)
+
+    _normalise_text = field_validator("text")(_clean_text)
 
 
 class BatchRequest(BaseModel):

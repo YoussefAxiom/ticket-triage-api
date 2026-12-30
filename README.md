@@ -1,7 +1,7 @@
 # Support Ticket Triage API
 
 Routes incoming customer support tickets to the right team, and escalates the ones it is not sure
-about to a human queue instead of guessing. FastAPI + scikit-learn, 18 tests, no external services.
+about to a human queue instead of guessing. FastAPI + scikit-learn, 19 tests, no external services.
 
 ![Interactive API docs](docs/screenshots/api-docs.png)
 
@@ -163,7 +163,7 @@ pytest
 ```
 
 - `tests/test_api.py` - HTTP behaviour: clear tickets route, vague ones escalate, threshold override,
-  validation (422 on short text and empty batches), batch id preservation, model card
+  validation (422 on short text, whitespace-only text and empty batches), batch id preservation, model card
 - `tests/test_model.py` - ranking and normalisation of the prediction wrapper
 - `tests/test_training.py` - dataset integrity, holdout quality gates, threshold-table invariants
 
@@ -183,6 +183,16 @@ ticket-triage-api/
 ├── Dockerfile
 └── Makefile
 ```
+
+## Security notes
+
+- The service stores nothing about the caller: no accounts, no ticket history, no request logs with
+  message text.
+- Input is bounded (3-2000 visible characters per ticket, 100 tickets per batch), and whitespace-only
+  text is rejected instead of being classified.
+- CORS defaults to open for the public demo; set `TRIAGE_ALLOWED_ORIGINS` to a comma-separated list to
+  lock it to your own pages.
+- `main` is protected and only the owner can change the code. See [SECURITY.md](SECURITY.md).
 
 ## Design decisions
 

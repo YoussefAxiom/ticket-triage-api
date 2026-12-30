@@ -89,3 +89,9 @@ def test_model_endpoint_exposes_categories_and_metrics(client) -> None:
     assert sorted(body["categories"]) == ["account", "billing", "refund", "shipping", "technical"]
     assert body["metrics"]["macro_f1"] > 0.6
     assert body["confidence_threshold"] == pytest.approx(0.45)
+
+
+def test_whitespace_only_text_is_rejected(client) -> None:
+    response = client.post("/classify", json={"text": "   "})
+
+    assert response.status_code == 422
