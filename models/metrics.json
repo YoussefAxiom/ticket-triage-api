@@ -1,0 +1,98 @@
+{
+  "accuracy": 0.8,
+  "macro_f1": 0.7873,
+  "weighted_f1": 0.7873,
+  "cv_macro_f1_mean": 0.777,
+  "cv_macro_f1_std": 0.074,
+  "threshold_analysis": [
+    {
+      "threshold": 0.3,
+      "coverage": 0.936,
+      "accuracy_on_routed": 0.821,
+      "routed": 117
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.824,
+      "accuracy_on_routed": 0.864,
+      "routed": 103
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.696,
+      "accuracy_on_routed": 0.897,
+      "routed": 87
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.528,
+      "accuracy_on_routed": 0.939,
+      "routed": 66
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.448,
+      "accuracy_on_routed": 0.929,
+      "routed": 56
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.336,
+      "accuracy_on_routed": 0.929,
+      "routed": 42
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.24,
+      "accuracy_on_routed": 0.933,
+      "routed": 30
+    }
+  ],
+  "per_class": {
+    "account": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "billing": {
+      "precision": 0.6667,
+      "recall": 0.4,
+      "f1-score": 0.5,
+      "support": 5.0
+    },
+    "refund": {
+      "precision": 0.6667,
+      "recall": 0.8,
+      "f1-score": 0.7273,
+      "support": 5.0
+    },
+    "shipping": {
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1-score": 0.9091,
+      "support": 5.0
+    },
+    "technical": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    }
+  },
+  "n_samples": 125,
+  "n_train": 100,
+  "n_test": 25,
+  "test_size": 0.2,
+  "random_state": 42,
+  "categories": [
+    "account",
+    "billing",
+    "refund",
+    "shipping",
+    "technical"
+  ],
+  "trained_at": "2026-12-30T18:51:55+00:00",
+  "sklearn_version": "1.7.2",
+  "python_version": "3.10.12"
+}

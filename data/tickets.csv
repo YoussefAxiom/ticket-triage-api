@@ -1,0 +1,126 @@
+text,category
+I was charged twice for the same order,billing
+my card was declined but the money was still taken from my account,billing
+the invoice for last month shows the wrong total,billing
+why did the subscription price change this month,billing
+there is an unknown charge of 240 EGP on my statement,billing
+payment failed but the order still went through,billing
+please send me a VAT invoice for order 4821,billing
+the discount code SAVE20 was not applied to my total,billing
+I paid with my wallet but the order says unpaid,billing
+you billed me for a plan I cancelled last week,billing
+the price on the receipt is higher than the price on the website,billing
+can you split the payment between two cards,billing
+my installment plan was rejected by the bank,billing
+I need a copy of all my invoices for the tax office,billing
+the checkout charged me for shipping twice,billing
+my credit note has not been applied to the next bill,billing
+I was charged in dollars instead of Egyptian pounds,billing
+the receipt does not show the discount I used,billing
+why is there a service fee on my monthly bill,billing
+my card was charged after I cancelled the subscription,billing
+the total at checkout does not match the confirmation email,billing
+I want to pay the outstanding balance by bank transfer,billing
+the coupon expired one day early,billing
+the bill lists an item I never ordered,billing
+can I get a proforma invoice before paying,billing
+"where is my order, it should have arrived yesterday",shipping
+the package has not arrived after ten days,shipping
+the tracking number is not updating at all,shipping
+how long does delivery to Alexandria usually take,shipping
+the courier left my parcel with a neighbour without asking,shipping
+can I change the delivery address before the order ships,shipping
+my order says delivered but I never received it,shipping
+do you deliver on Fridays,shipping
+the delivery driver called and asked for an extra fee,shipping
+my parcel arrived opened and the box was empty,shipping
+I need the order delivered before Thursday,shipping
+the shipment is stuck at the sorting facility,shipping
+please ship to my office address instead,shipping
+the courier marked my order as refused but nobody came,shipping
+can I pick up my order from the branch instead,shipping
+the delivery window was nine to twelve but nobody showed up,shipping
+"I moved house, the parcel is going to the old address",shipping
+is same day delivery available in Cairo,shipping
+my two orders were shipped in one box and one item is missing,shipping
+the tracking page shows a city I do not live in,shipping
+how much does shipping cost to Aswan,shipping
+the parcel was returned to sender without contacting me,shipping
+can the driver call before arriving,shipping
+my order has been in preparing status for three days,shipping
+the courier delivered to the wrong building,shipping
+the app crashes every time I open the cart,technical
+the website shows a blank page at checkout,technical
+"I cannot log in on my phone, the button does nothing",technical
+the barcode scanner will not connect to the app,technical
+uploading a product image fails with an error,technical
+the page keeps loading forever after I press pay,technical
+I get error 500 when I try to save the form,technical
+push notifications stopped arriving on my phone,technical
+the search bar returns no results for anything,technical
+the app logs me out every few minutes,technical
+the dashboard chart is not loading any data,technical
+the site is very slow on mobile data,technical
+the export to Excel downloads an empty file,technical
+the map on the tracking page is blank,technical
+the app freezes when I scan a QR code,technical
+I cannot upload a file larger than two megabytes,technical
+the payment page shows a script error,technical
+the filter buttons do not respond on Safari,technical
+the mobile app shows outdated prices until I restart it,technical
+the login page keeps refreshing in a loop,technical
+the order history screen shows a connection error,technical
+the barcode prints as a blank label,technical
+the API returns 401 even with a fresh token,technical
+the app crashes on Android 14 when the camera opens,technical
+the website layout breaks on my tablet,technical
+how do I change the email on my account,account
+I forgot my password and the reset link expired,account
+please delete my account and all my data,account
+how do I add a second user to my account,account
+I want to update the phone number linked to my profile,account
+my account is locked after too many login attempts,account
+how do I turn on two factor authentication,account
+I need to change the name on the account,account
+can I merge two accounts into one,account
+the verification code never arrives by SMS,account
+how do I remove a saved card from my profile,account
+I want to close the account of a former employee,account
+my profile picture will not upload,account
+how do I change the language of the app,account
+"someone else logged into my account, please secure it",account
+I need to transfer ownership of the account to my partner,account
+the email on my account is an old one I cannot access,account
+how do I unsubscribe from the newsletter,account
+can I have two accounts with the same phone number,account
+my account was suspended without any explanation,account
+how do I update my business details on the account,account
+"I cannot verify my email address, the link is broken",account
+please change my role from staff to admin,account
+the app shows a different name on my profile,account
+how do I log out from all devices,account
+I want a refund for order 9921,refund
+"the item arrived damaged, please refund me",refund
+return the money for the order I cancelled,refund
+how long does a refund take to reach my card,refund
+I was refunded the wrong amount,refund
+can I exchange the item instead of a refund,refund
+"the product is not as described, I want my money back",refund
+I returned the parcel a week ago and still no refund,refund
+please refund the shipping fee as well,refund
+I cancelled within an hour and was still charged,refund
+the refund shows as completed but my bank has nothing,refund
+I want to return two of the three items I bought,refund
+"the size is wrong, how do I send it back",refund
+the refund went to the wrong card,refund
+can you refund the difference after the price dropped,refund
+I received a different product and want a refund,refund
+"the item stopped working after two days, I want a refund",refund
+I need a prepaid label to return the order,refund
+please cancel the order and refund the full amount,refund
+"the refund policy says fourteen days, it has been twenty",refund
+I was charged a restocking fee I did not agree to,refund
+"the return pickup never happened, I still want my refund",refund
+can I get a partial refund for the missing accessory,refund
+I want to return the order because it arrived late,refund
+the refund was issued as store credit but I paid by card,refund
