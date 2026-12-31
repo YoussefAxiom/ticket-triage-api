@@ -207,6 +207,22 @@ ticket-triage-api/
 
 ## Deploy on Render (free tier)
 
+### Live instance
+
+<https://ticket-triage-api-yi5w.onrender.com> - Docker web service on Render's free plan, Oregon. Checked on 31 Dec 2026:
+
+```
+$ curl -s https://ticket-triage-api-yi5w.onrender.com/health
+{"status":"ok","model_loaded":true,"model_version":"1.0.0"}
+
+$ curl -s -X POST https://ticket-triage-api-yi5w.onrender.com/classify \
+    -H 'Content-Type: application/json' \
+    -d '{"text":"I was charged twice for my subscription and nobody replies to my emails"}'
+{"category":"billing","confidence":0.7367,"alternatives":[{"category":"account","confidence":0.0878},{"category":"shipping","confidence":0.0791}],"needs_human_review":false}
+```
+
+Free instances sleep after about 15 minutes idle, so the first request afterwards takes 30-50 seconds. Interactive docs: `/docs`.
+
 `render.yaml` describes the Docker service, the health check and the confidence threshold:
 
 ```bash
