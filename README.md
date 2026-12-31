@@ -1,7 +1,7 @@
 # Support Ticket Triage API
 
 Routes incoming customer support tickets to the right team, and escalates the ones it is not sure
-about to a human queue instead of guessing. FastAPI + scikit-learn, 19 tests, no external services.
+about to a human queue instead of guessing. FastAPI + scikit-learn, 21 tests, no external services.
 
 ![Interactive API docs](docs/screenshots/api-docs.png)
 
@@ -35,7 +35,7 @@ Trained on 125 hand-written tickets (25 per category), 80/20 stratified split, s
 | --- | --- |
 | Holdout accuracy (25 tickets) | **0.80** |
 | Holdout macro F1 | **0.79** |
-| 5-fold cross-validated macro F1 | **0.78 ± 0.05** |
+| 5-fold cross-validated macro F1 | **0.777 ± 0.074** |
 
 Per category on the holdout:
 
@@ -70,7 +70,7 @@ ticket is expensive.
 
 ## Quick start
 
-Requires Python 3.11+ (tested on 3.10 and 3.11).
+Requires Python 3.11+ (the version the CI job and the Docker image use; the pinned FastAPI release does not support 3.10).
 
 ```bash
 git clone <your-repo-url> ticket-triage-api
@@ -146,11 +146,17 @@ curl -s -X POST http://127.0.0.1:8000/classify/batch \
 }
 ```
 
-### `GET /health` and `GET /model`
+### `GET /health`, `GET /live` and `GET /model`
 
-`/health` reports whether a model is loaded (`status: ok` or `degraded`), so a deploy that forgot
-`make train` is visible immediately. `/model` returns the version, categories, training timestamp and
-the full metrics object.
+`/health` is the **readiness** probe: `200` with `status: ok` when a model is loaded, and **`503`**
+with `status: degraded` when it is not, because a deploy that forgot `make train` has to fail its
+container check instead of answering every `/classify` with `503` while being declared healthy. The
+status code is the part a container check, a load balancer and `healthCheckPath` actually read.
+
+`/live` is **liveness**: `200 {"status":"alive"}` whenever the process is serving, whatever the model
+is doing.
+
+`/model` returns the version, categories, training timestamp and the full metrics object.
 
 ## Tests
 
