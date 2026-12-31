@@ -227,7 +227,12 @@ $ curl -s -X POST https://ticket-triage-api-yi5w.onrender.com/classify \
 {"category":"billing","confidence":0.7367,"alternatives":[{"category":"account","confidence":0.0878},{"category":"shipping","confidence":0.0791}],"needs_human_review":false}
 ```
 
-Free instances sleep after about 15 minutes idle, so the first request afterwards takes 30-50 seconds. Interactive docs: `/docs`.
+A free instance sleeps after about 15 minutes without traffic, and the first request afterwards can
+hang rather than merely be slow: measured on 31 Dec 2026, repeated requests did not wake it and a
+redeploy did. It stays awake because `healthwatch` probes its `/health` every 60 seconds and an
+external keep-alive pings `healthwatch` every 5 minutes. If it is asleep anyway, trigger a deploy.
+
+Interactive docs: `/docs`.
 
 `render.yaml` describes the Docker service, the health check and the confidence threshold:
 
