@@ -15,6 +15,37 @@ def test_health_reports_a_loaded_model(client) -> None:
     assert body["model_version"]
 
 
+def test_health_is_503_when_the_model_is_missing(client) -> None:
+    from app.main import app
+
+    saved = app.state.model
+    app.state.model = None
+    try:
+        response = client.get("/health")
+
+        # The status code is what a container check reads, so it has to carry the news.
+        assert response.status_code == 503
+        body = response.json()
+        assert body["status"] == "degraded"
+        assert body["model_loaded"] is False
+    finally:
+        app.state.model = saved
+
+
+def test_liveness_stays_200_without_a_model(client) -> None:
+    from app.main import app
+
+    saved = app.state.model
+    app.state.model = None
+    try:
+        response = client.get("/live")
+
+        assert response.status_code == 200
+        assert response.json()["status"] == "alive"
+    finally:
+        app.state.model = saved
+
+
 def test_classify_routes_a_clear_billing_ticket(client) -> None:
     response = client.post("/classify", json={"text": "I was charged twice for the same order"})
 

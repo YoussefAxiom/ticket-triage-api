@@ -12,7 +12,7 @@ import os
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
@@ -77,9 +77,22 @@ def to_schema(prediction: Prediction) -> PredictionOut:
     )
 
 
+@app.get("/live", tags=["ops"])
+def live() -> dict[str, str]:
+    """Liveness: the process is up and serving HTTP. It says nothing about the model."""
+    return {"status": "alive"}
+
+
 @app.get("/health", response_model=HealthResponse, tags=["ops"])
-def health(request: Request) -> HealthResponse:
+def health(request: Request, response: Response) -> HealthResponse:
+    """Readiness: can this instance actually route a ticket right now?"""
     model: TriageModel | None = getattr(request.app.state, "model", None)
+    if model is None:
+        # 503, not 200 with status="degraded". A container check, a load balancer and
+        # Render's healthCheckPath only read the status code, so a service that cannot
+        # classify anything has to say so in the code - otherwise the deploy is declared
+        # healthy and every /classify call answers 503 while traffic keeps arriving.
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return HealthResponse(
         status="ok" if model is not None else "degraded",
         model_loaded=model is not None,
