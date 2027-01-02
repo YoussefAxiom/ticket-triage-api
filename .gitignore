@@ -24,3 +24,4 @@ models/*.pkl
 *.p12
 *.pfx
 secrets.json
+!.env.example
