@@ -15,3 +15,13 @@ models/*.pkl
 .DS_Store
 .idea/
 .vscode/
+
+# local secrets and key files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+!.env.example
